@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html data-page-node-id="foAZyGRHEQIsof2jyELsMd" lang="zh-CN">
+<head data-page-node-id="K7Xk8HmCRjDNnJFf4pzfgW">
+<meta data-page-node-id="r8Fd2QfXvQur2hgNmTrGIZ" charset="utf-8">
+<meta data-page-node-id="u39hcb9fx0pBSVtUPR3oFB" content="width=device-width, initial-scale=1" name="viewport">
+<title data-page-node-id="rVLqUOgSp2QJxjT15fMq2E" data-pnid-children="GrHKov0RF87HHnbqKpkhGK">片子制作 · 需求确认单</title>
+<style data-page-node-id="ckDRHFNzYZOtp7hLVvb5Xl" data-pnid-children="OAItU5mqZPzfgWgiMrfepZ">
+:root{
+  --bg:#0c0e12;
+  --panel:#14171e;
+  --panel2:#1a1e27;
+  --line:#252b37;
+  --line2:#323a49;
+  --txt:#e7eaf0;
+  --dim:#8d95a5;
+  --dim2:#68707f;
+  --gold:#e2a95c;
+  --gold-d:#8a6634;
+  --cyan:#4fc0c6;
+  --red:#d4635a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  padding-bottom:96px;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+header{
+  padding:52px 0 28px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:36px;
+}
+.kicker{
+  font-size:11px;letter-spacing:.32em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:14px;font-weight:600;
+}
+h1{
+  font-size:30px;line-height:1.3;margin:0 0 14px;font-weight:700;
+  letter-spacing:-.01em;
+}
+h1 .thin{color:var(--dim);font-weight:400}
+.lede{color:var(--dim);font-size:14px;max-width:600px;margin:0}
+.lede b{color:var(--txt);font-weight:600}
+
+/* ---------- section ---------- */
+section{
+  margin:0 0 34px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+.shead{
+  display:flex;align-items:baseline;gap:12px;
+  padding:20px 22px 16px;
+  cursor:pointer;
+  user-select:none;
+}
+.shead .num{
+  font-size:11px;color:var(--gold);font-weight:700;
+  letter-spacing:.1em;flex:0 0 auto;padding-top:2px;
+}
+.shead h2{
+  font-size:17px;margin:0;font-weight:650;flex:1;
+  letter-spacing:-.005em;
+}
+.shead .cnt{
+  font-size:11px;color:var(--dim2);flex:0 0 auto;
+}
+.shead .cnt.done{color:var(--cyan)}
+.shead::after{content:'';width:6px;height:6px;border-right:1.5px solid var(--dim2);border-bottom:1.5px solid var(--dim2);transform:rotate(45deg);transition:.2s;flex:0 0 auto;align-self:center;margin-left:2px}
+section.collapsed .shead::after{transform:rotate(-45deg)}
+.sbody{
+  padding:0 22px 24px;
+  display:block;
+}
+section.collapsed .sbody{display:none}
+.sdesc{
+  color:var(--dim);font-size:13px;margin:0 0 20px;
+  padding-bottom:16px;border-bottom:1px dashed var(--line);
+}
+
+/* ---------- field ---------- */
+.f{margin-bottom:24px}
+.f:last-child{margin-bottom:0}
+.flabel{
+  display:flex;align-items:baseline;gap:8px;
+  font-size:13.5px;font-weight:600;margin-bottom:10px;color:var(--txt);
+}
+.flabel .tip{
+  font-size:12px;color:var(--dim2);font-weight:400;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1px solid var(--line2);
+  background:var(--panel2);
+  color:var(--dim);
+  padding:7px 13px;
+  border-radius:7px;
+  font-size:13px;
+  cursor:pointer;
+  transition:.14s;
+  line-height:1.4;
+}
+.chip:hover{border-color:var(--gold-d);color:var(--txt)}
+.chip.on{
+  background:rgba(226,169,92,.13);
+  border-color:var(--gold);
+  color:var(--gold);
+  font-weight:600;
+}
+.chip.on .rec{display:none}
+.chip .rec{
+  font-size:10px;opacity:.7;margin-left:4px;
+  vertical-align:super;letter-spacing:.05em;
+}
+input[type=text],textarea{
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--line2);
+  border-radius:8px;
+  color:var(--txt);
+  padding:10px 13px;
+  font-size:13.5px;
+  font-family:inherit;
+  line-height:1.6;
+  resize:vertical;
+  transition:.14s;
+}
+input[type=text]:focus,textarea:focus{
+  outline:none;border-color:var(--gold);background:#0a0c10;
+}
+input[type=text]::placeholder,textarea::placeholder{color:#4d5464}
+textarea{min-height:72px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}}
+
+/* ---------- table ---------- */
+.tblwrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table{
+  width:100%;border-collapse:collapse;font-size:13px;
+  min-width:640px;
+}
+th{
+  text-align:left;font-weight:600;color:var(--dim);
+  font-size:11.5px;letter-spacing:.04em;
+  padding:8px 8px;border-bottom:1px solid var(--line2);
+  white-space:nowrap;
+}
+td{padding:4px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td input[type=text]{
+  padding:7px 9px;font-size:12.5px;border-color:transparent;background:transparent;
+}
+td input[type=text]:hover{border-color:var(--line2)}
+td input[type=text]:focus{background:var(--bg);border-color:var(--gold)}
+td.idx{color:var(--dim2);font-size:12px;padding-top:12px;width:34px;text-align:center}
+.del{
+  background:none;border:none;color:var(--dim2);cursor:pointer;
+  font-size:16px;padding:6px 8px;line-height:1;border-radius:6px;
+}
+.del:hover{color:var(--red);background:rgba(212,99,90,.1)}
+.addbtn{
+  margin-top:10px;
+  background:transparent;border:1px dashed var(--line2);
+  color:var(--dim);padding:9px 16px;border-radius:8px;
+  font-size:13px;cursor:pointer;font-family:inherit;transition:.14s;
+}
+.addbtn:hover{border-color:var(--gold-d);color:var(--gold)}
+
+/* ---------- dropzone ---------- */
+.dz{
+  border:1px dashed var(--line2);
+  border-radius:10px;
+  padding:26px 20px;
+  text-align:center;
+  color:var(--dim);
+  font-size:13px;
+  margin-bottom:16px;
+  transition:.16s;
+  cursor:pointer;
+}
+.dz:hover,.dz.over{
+  border-color:var(--gold);
+  background:rgba(226,169,92,.05);
+  color:var(--txt);
+}
+.dz .big{font-size:14px;color:var(--txt);font-weight:600;margin-bottom:6px}
+.dz .sm{font-size:12px;color:var(--dim2);margin-top:6px}
+
+/* ---------- readonly ---------- */
+.bounds{display:grid;gap:12px}
+.bcard{
+  border:1px solid var(--line);
+  border-left:3px solid var(--line2);
+  border-radius:8px;
+  padding:14px 16px;
+  background:var(--panel2);
+}
+.bcard.ok{border-left-color:var(--cyan)}
+.bcard.mid{border-left-color:var(--gold)}
+.bcard.no{border-left-color:var(--red)}
+.bcard h4{
+  margin:0 0 8px;font-size:13px;font-weight:650;
+  display:flex;align-items:center;gap:8px;
+}
+.bcard h4 .tag{
+  font-size:10px;letter-spacing:.08em;padding:2px 6px;border-radius:4px;
+  background:rgba(255,255,255,.06);color:var(--dim);font-weight:600;
+}
+.bcard.ok h4 .tag{color:var(--cyan);background:rgba(79,192,198,.12)}
+.bcard.mid h4 .tag{color:var(--gold);background:rgba(226,169,92,.12)}
+.bcard.no h4 .tag{color:var(--red);background:rgba(212,99,90,.12)}
+.bcard ul{margin:0;padding-left:18px;color:var(--dim);font-size:12.5px;line-height:1.85}
+.bcard li::marker{color:var(--dim2)}
+
+/* ---------- footer bar ---------- */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;
+  background:rgba(12,14,18,.92);
+  backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:12px 0;
+  z-index:50;
+}
+.barin{max-width:860px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:16px}
+.pwrap{flex:1;min-width:0}
+.ptxt{font-size:11.5px;color:var(--dim2);margin-bottom:6px;display:flex;justify-content:space-between;gap:10px}
+.ptxt b{color:var(--gold);font-weight:600}
+.pbar{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-d),var(--gold));transition:width .3s}
+.btn{
+  background:var(--gold);color:#171208;border:none;
+  padding:10px 20px;border-radius:8px;font-size:13.5px;font-weight:700;
+  cursor:pointer;font-family:inherit;white-space:nowrap;transition:.14s;
+}
+.btn:hover{background:#efb968}
+.btn.ghost{
+  background:transparent;color:var(--dim);border:1px solid var(--line2);font-weight:500;
+}
+.btn.ghost:hover{color:var(--txt);border-color:var(--gold-d)}
+.btn.ghost.danger{color:#171208;background:var(--red);border-color:var(--red)}
+
+/* ---------- modal ---------- */
+.mask{
+  position:fixed;inset:0;background:rgba(0,0,0,.72);
+  display:none;z-index:100;padding:24px;
+  backdrop-filter:blur(4px);
+}
+.mask.on{display:flex;align-items:center;justify-content:center}
+.modal{
+  background:var(--panel);border:1px solid var(--line2);border-radius:12px;
+  width:100%;max-width:760px;max-height:86vh;display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.mhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.mhead h3{margin:0;font-size:15px;flex:1;font-weight:650}
+.mhead .close{background:none;border:none;color:var(--dim);font-size:20px;cursor:pointer;padding:0 4px;line-height:1}
+.mhead .close:hover{color:var(--txt)}
+.mbody{padding:18px 22px;overflow:auto;flex:1}
+.mbody textarea{
+  width:100%;height:420px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;line-height:1.65;background:var(--bg);
+}
+.mfoot{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+.hintmini{font-size:12px;color:var(--dim2);line-height:1.7}
+.toast{
+  position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(12px);
+  background:var(--gold);color:#171208;padding:9px 20px;border-radius:8px;
+  font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:200;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body data-page-node-id="frRr6PkPpguJPt4ExXA5dU">
+
+<div data-page-node-id="MvuCrlblTSoz3CtHsx7GTi" class="wrap">
+  <header data-page-node-id="PEgFcH1ykHsXfdP5sNDLzn">
+    <div data-page-node-id="59Mz4Cl9Vysj86u64Daoxe" class="kicker"><!--pnid:Q5NXCJwdBb3Oqqqq4qezx7-->Project Brief</div>
+    <h1 data-page-node-id="F98ZV4XydbQHkMH0WPSIFy"><!--pnid:0pShUQRDNCiDtoL6y5cw1a-->片子制作 · 需求确认单<span data-page-node-id="7UU2WZZgfardkKeP0zRhgw" class="thin"><!--pnid:GUNM9sjhzLZOYa9bH8cdIC-->　一次讲完，不来回</span></h1>
+    <p data-page-node-id="AdrKqc5BqEiplVwB0ouHQO" class="lede"><!--pnid:gsR19fIDO5iFSII11UL8Nh-->
+      这份单子已经按常见需求<b data-page-node-id="RMAyq6D8BbP9KuWIfLx4Dw"><!--pnid:ztpAjIRcnKEfgFWI30EGji-->预填了建议值</b><!--pnid:vnjoss6tm275z0kcBN0oBE-->——你只需要把不同意的改掉、把空的补上，没意见的直接跳过。
+      填完点右下角<b data-page-node-id="KpqBRQRy273bPRMicrvAlw"><!--pnid:VVGb3RDH05PIZ3CMA0EJmG-->「导出」</b><!--pnid:qrCe9RgdCMKRujsLiZzXt9-->，把那段文字整段粘回对话，我就能一次拿到全部信息。
+      <b data-page-node-id="L9j0MJTyadb0Yeps2c4sYP"><!--pnid:kvQkg50oE1JGGFkyVBRXCD-->内容自动保存在本机浏览器里</b><!--pnid:2wzkCbUT5WxPo5lV9L8qIw-->，关掉再打开还在。
+    </p>
+  </header>
+
+  <main data-page-node-id="nVjkbgy31BxjRzM5P9Vwro" id="app"></main>
+</div>
+
+<div data-page-node-id="t3avrjSnZrThM493WxywPZ" class="bar">
+  <div data-page-node-id="KXSCsTqJqGdVsrBRiNi12L" class="barin">
+    <div data-page-node-id="OOYKhLONBfzTcID66J4PJg" class="pwrap">
+      <div data-page-node-id="1nzp2W4CrUwbJj4WjFp3Ap" class="ptxt"><span data-page-node-id="RwTF7oaiYwE7C7uiydz6EH"><!--pnid:Qk8zJmQkYvKUy3BYznJyYD-->已填 <b data-page-node-id="1oOrDU21XOmCAHjnZHZoj6" id="pnum"><!--pnid:KWI1vqMjVo7CIJzlXs8Q4v-->0</b><!--pnid:JSZNJesgixYCzwvhD2kNV6--> / <span data-page-node-id="wPwU5uH3eAp7W2ViyVaBYG" id="ptot"><!--pnid:RoYWlgEhOJhetdH3HoXm94-->0</span><!--pnid:msgOBZCl1pCnySz8cb827p--> 项</span><span data-page-node-id="SkAOpQbRAjJHbUpN96zhre" id="saved"><!--pnid:X1Q7CC6i1EmDu4KO72zdUh-->未保存</span></div>
+      <div data-page-node-id="LsxBMWMDdmzwbxKNclIbrI" class="pbar"><i data-page-node-id="cov5IcijcVGCRiOjA9RlfI" id="pfill"></i></div>
+    </div>
+    <button data-page-node-id="KfCb6ATNZQcI2gQ18B1VAO" class="btn ghost" id="btnClear"><!--pnid:q7SoixKrvJVO9yPOLdtgzb-->清空</button>
+    <button data-page-node-id="8PmL90csI0oca2tClXCZBj" class="btn" id="btnExport"><!--pnid:3RkIh8N9NhfoPEvMj5Fchj-->导出</button>
+  </div>
+</div>
+
+<div data-page-node-id="q14LjuUbLpQWUNydpYYkjg" class="mask" id="mask">
+  <div data-page-node-id="5BELHRB41wD9idh5pisXXY" class="modal">
+    <div data-page-node-id="2XD9NxYo4IFgF6xJdCRN53" class="mhead">
+      <h3 data-page-node-id="2rOXxRG21HpallSUUAweOO"><!--pnid:5x8NDJ0nDiFwIz5wTxbjaW-->复制下面全部内容，粘回对话</h3>
+      <button data-page-node-id="cY84ma86CFQtPYpRdlPDfb" class="close" id="mClose"><!--pnid:wny4xR2sTnQVKqI9KdvFMi-->×</button>
+    </div>
+    <div data-page-node-id="98cOUr1KGRtLNRIrE0BsNC" class="mbody">
+      <textarea data-page-node-id="KG4JP2jbQM4upCzA8O9xmd" id="out" spellcheck="false"></textarea>
+      <p data-page-node-id="KbACwX3jBabEWc1XP4swIz" class="hintmini" style="margin-top:10px"><!--pnid:UjBAYnA6SwXJrLW3Rip4NB-->
+        这份文本就是你的完整需求说明。没填的项会标成「未填」，我可以据此追问，或者按建议默认处理。
+      </p>
+    </div>
+    <div data-page-node-id="L4CKgb3We2jF3SL6vHNDNf" class="mfoot">
+      <button data-page-node-id="oKiBevjLKhQkagVfXQ7Rwv" class="btn ghost" id="btnDownload"><!--pnid:5ydu5VoSNrgcc2Py4zR8AC-->下载 .md</button>
+      <button data-page-node-id="waFSt8ufITd85ux4jJ35wt" class="btn" id="btnCopy"><!--pnid:n9RQI4FhymfreoiSigLMqt-->复制全文</button>
+    </div>
+  </div>
+</div>
+
+<div data-page-node-id="UlPVVdaGPxJZCCwiKcraBK" class="toast" id="toast"></div>
+
+<script data-page-node-id="rMZpHAC72kEzTcYDgB5STb" data-pnid-children="DxNTZ5IKnGcWDwS2Yc7ahr">
+/* =========================================================
+   配置：所有字段在这里定义，改这里就能改表单
+   ========================================================= */
+const SCHEMA = [
+  {
+    id: 'basic', num: '一', title: '片子基本信息',
+    desc: '先把硬参数定下来——这几项决定了渲染量和交付规格，晚了再改代价最大。',
+    fields: [
+      { k:'type', t:'radio', label:'片子类型', def:'混合：动画 + 实拍',
+        opts:['科普 / 知识动画','旅拍 Vlog','产品 / 宣传片','混合：动画 + 实拍','其他'] },
+      { k:'use', t:'radio', label:'主要用途', def:'自己看 / 存档',
+        opts:['自己看 / 存档','发 B 站','发抖音 / 小红书','客户或正式交付'] },
+      { k:'dur', t:'radio', label:'目标时长', def:'30–60 秒',
+        opts:['15 秒以内','15–30 秒','30–60 秒','1–3 分钟','3 分钟以上'] },
+      { k:'ratio', t:'radio', label:'画幅', def:'16:9 横屏',
+        opts:['16:9 横屏','9:16 竖屏','1:1 方形','21:9 宽银幕'] },
+      { k:'res', t:'radio', label:'分辨率策略', def:'先 720 看效果，确认后出 1080',
+        opts:['先 720 看效果，确认后出 1080','直接出 1080','4K'] },
+      { k:'fps', t:'radio', label:'帧率', def:'跟素材一致',
+        opts:['30','60','跟素材一致'] },
+      { k:'struct', t:'area', label:'一句话说清这片子要干什么',
+        placeholder:'例：给客户讲清楚我们的电池为什么耐高压，中间插两段工厂实拍。' },
+    ]
+  },
+  {
+    id: 'segments', num: '二', title: '结构分段',
+    desc: '片子分几段、每段用什么形式。不用写细，写清楚「这一段要完成什么」就够。',
+    fields: [
+      { k:'segs', t:'list', label:'分段规划', addLabel:'加一段',
+        cols:[
+          { k:'name', label:'段落', ph:'开篇', w:'90px' },
+          { k:'goal', label:'这一段要完成什么', ph:'用一个问题抓住注意力', w:'' },
+          { k:'form', label:'形式', ph:'动画/实拍', w:'104px' },
+          { k:'time', label:'大概时长', ph:'8s', w:'80px' }
+        ],
+        rows:[{}] },
+      { k:'flow', t:'area', label:'整体叙事走向（可选）',
+        placeholder:'例：先抛问题 → 拆原理 → 实拍验证 → 收一句结论。' },
+    ]
+  },
+  {
+    id: 'mats', num: '三', title: '素材清单',
+    desc: '把要用的素材拖到下面的框里，会自动读出文件名和时长；然后补一句「这段想表达什么」，我挑片段时才有依据。视频大文件仍然要在对话里上传给我。',
+    fields: [
+      { k:'files', t:'drop', label:'拖入或选择文件（只读元信息，不上传）' },
+      { k:'mats', t:'list', label:'素材登记', addLabel:'手动加一行',
+        cols:[
+          { k:'file', label:'文件 / 编号', ph:'DJI_0042.mp4', w:'150px' },
+          { k:'what', label:'画面内容', ph:'博物馆门牌', w:'' },
+          { k:'why', label:'想表达什么', ph:'进入室内、气氛转换', w:'' },
+          { k:'best', label:'最好的几秒', ph:'2.4–3.8s', w:'100px' },
+          { k:'issue', label:'备注', ph:'开头手抖', w:'110px' }
+        ],
+        rows:[{}] },
+      { k:'order', t:'area', label:'素材之间的硬关系',
+        placeholder:'例：进馆门牌 → 留言册 → 手写字特写，三段必须连着，中间不能插别的。' },
+    ]
+  },
+  {
+    id: 'style', num: '四', title: '风格与参考',
+    desc: '给链接最有效——一条参考片胜过十句形容词。有明确不要的风格也写下来，这比说「要什么」更省事。',
+    fields: [
+      { k:'refs', t:'area', label:'参考链接 / 参考片', placeholder:'一条一行，可以在后面用括号注明「要它的节奏」「只要转场」' },
+      { k:'feel', t:'area', label:'想要的感觉', placeholder:'例：轻盈但有冲击力，不要文艺慢镜头，不要满屏花字。' },
+      { k:'avoid', t:'area', label:'明确不要的', placeholder:'例：不要柔叠化、不要长镜头拖沓、不要改我的调色。' },
+    ]
+  },
+  {
+    id: 'music', num: '五', title: '音乐与节奏',
+    desc: '音乐一旦定不下来，画面节奏就定不下来——这是最容易返工的一项。',
+    fields: [
+      { k:'src', t:'radio', label:'音乐来源', def:'我提供曲目',
+        opts:['我提供曲目（会发你）','用参考片里的原声','你帮我生成','先不放音乐，只看画面'] },
+      { k:'beat', t:'radio', label:'卡点要求', def:'关键画面踩在鼓点上',
+        opts:['关键画面踩在鼓点上','不用严格卡点，跟着情绪走','全片硬卡，每拍一切'] },
+      { k:'curve', t:'area', label:'情绪起伏（可选）', placeholder:'例：开头 3 秒要炸，中间有一段安静下来，最后收得干净。' },
+    ]
+  },
+  {
+    id: 'text', num: '六', title: '文字与文案',
+    desc: '文案一定要在这里定死，别等做到一半再改——改一个字就要整条重导。',
+    fields: [
+      { k:'t1', t:'text', label:'片头文字', placeholder:'留空 = 不要片头字' },
+      { k:'t2', t:'area', label:'片中文字', placeholder:'一行一句，按出现顺序写' },
+      { k:'t3', t:'text', label:'片尾文字', placeholder:'留空 = 不要片尾字' },
+      { k:'font', t:'radio', label:'字体倾向', def:'你定，好看就行',
+        opts:['你定，好看就行','手写感（霞鹜文楷这类）','黑体、干净利落','宋体、有质感'] },
+    ]
+  },
+  {
+    id: 'redline', num: '七', title: '红线与交付',
+    desc: '红线就是「碰了就算失败」的项。写清楚了，我就不会去碰。',
+    fields: [
+      { k:'lock', t:'area', label:'绝对不能动的东西', placeholder:'例：我的调色不能动；原声音轨不能删；画面不能裁切。' },
+      { k:'deliver', t:'area', label:'交付要求', placeholder:'例：720 先看，1080 定稿；需要单独的 SRT 字幕；需要切片素材包。' },
+      { k:'note', t:'area', label:'其他任何想说的', placeholder:'想到什么写什么，不用组织语言。' },
+    ]
+  },
+  {
+    id: 'bounds', num: '八', title: '我的能力边界（只读）',
+    desc: '这一块不用填。写在这，是为了让你提前知道哪些能答应、哪些答应了也做不到。',
+    readonly: true
+  }
+];
+
+/* =========================================================
+   状态
+   ========================================================= */
+const KEY = 'proj_brief_v1';
+let state = {};
+
+// 把「建议值」真正写进 state，打开即是一份填好的草案
+function initDefaults(){
+  if(state.__inited) return;
+  SCHEMA.forEach(sc=>{
+    if(!sc.fields) return;
+    sc.fields.forEach(f=>{
+      if(f.t === 'radio' && f.def && !state[f.k]) state[f.k] = f.def;
+    });
+  });
+  state.__inited = true;
+  save();
+}
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw) state = JSON.parse(raw) || {};
+  }catch(e){ state = {}; }
+}
+function save(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify(state));
+    const t = new Date();
+    document.getElementById('saved').textContent =
+      '已保存 ' + String(t.getHours()).padStart(2,'0') + ':' + String(t.getMinutes()).padStart(2,'0');
+  }catch(e){
+    const el = document.getElementById('saved');
+    if(el){ el.textContent = '无法自动保存，请及时导出'; el.style.color = 'var(--gold)'; }
+  }
+}
+
+/* =========================================================
+   渲染
+   ========================================================= */
+const app = document.getElementById('app');
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderField(f){
+  const v = state[f.k];
+  if(f.t === 'radio'){
+    let h = '<div class="f"><div class="flabel">' + esc(f.label) + '</div><div class="chips">';
+    f.opts.forEach(o=>{
+      const on = v === o ? ' on' : '';
+      const rec = (f.def === o) ? '<span class="rec">建议</span>' : '';
+      h += '<button type="button" class="chip'+on+'" data-k="'+f.k+'" data-v="'+esc(o)+'">'+esc(o)+rec+'</button>';
+    });
+    return h + '</div></div>';
+  }
+  if(f.t === 'text'){
+    return '<div class="f"><div class="flabel">'+esc(f.label)+'</div>'
+      + '<input type="text" data-k="'+f.k+'" value="'+esc(v||'')+'" placeholder="'+esc(f.placeholder||'')+'"></div>';
+  }
+  if(f.t === 'area'){
+    return '<div class="f"><div class="flabel">'+esc(f.label)+'</div>'
+      + '<textarea data-k="'+f.k+'" placeholder="'+esc(f.placeholder||'')+'">'+esc(v||'')+'</textarea></div>';
+  }
+  if(f.t === 'drop'){
+    return '<div class="f"><div class="flabel">'+esc(f.label)+'<span class="tip">视频、图片都可以</span></div>'
+      + '<div class="dz" id="dz"><div class="big">把素材拖到这里，或点击选择</div>'
+      + '<div class="sm">只读取文件名、时长、分辨率，文件不会离开你的电脑</div></div>'
+      + '<input type="file" id="fpick" multiple accept="video/*,image/*" style="display:none"></div>';
+  }
+  if(f.t === 'list'){
+    let h = '<div class="f"><div class="flabel">'+esc(f.label)+'</div><div class="tblwrap"><table><thead><tr>'
+      + '<th style="width:34px"></th>';
+    f.cols.forEach(c=>{ h += '<th'+(c.w?' style="width:'+c.w+'"':'')+'>'+esc(c.label)+'</th>'; });
+    h += '<th style="width:36px"></th></tr></thead><tbody data-list="'+f.k+'"></tbody></table></div>'
+      + '<button type="button" class="addbtn" data-add="'+f.k+'">+ '+esc(f.addLabel||'加一行')+'</button></div>';
+    return h;
+  }
+  return '';
+}
+
+function renderListBody(k){
+  const f = findField(k);
+  const rows = state[k] || (state[k] = JSON.parse(JSON.stringify(f.rows || [{}])));
+  const tb = document.querySelector('tbody[data-list="'+k+'"]');
+  if(!tb) return;
+  let h = '';
+  rows.forEach((r,i)=>{
+    h += '<tr><td class="idx">'+(i+1)+'</td>';
+    f.cols.forEach(c=>{
+      h += '<td><input type="text" data-lk="'+k+'" data-li="'+i+'" data-lc="'+c.k+'" '
+         + 'value="'+esc(r[c.k]||'')+'" placeholder="'+esc(c.ph||'')+'"></td>';
+    });
+    h += '<td><button type="button" class="del" data-del="'+k+'" data-di="'+i+'">×</button></td></tr>';
+  });
+  tb.innerHTML = h;
+}
+
+function findField(k){
+  for(const s of SCHEMA){
+    if(!s.fields) continue;
+    for(const f of s.fields) if(f.k === k) return f;
+  }
+  return null;
+}
+
+function boundsHTML(){
+  return `
+  <div class="bounds">
+    <div class="bcard ok">
+      <h4>能做<span class="tag">稳</span></h4>
+      <ul>
+        <li>代码逐帧渲染的动画，时间轴精确到帧，想在第几秒切就在第几秒切</li>
+        <li>实拍剪辑：裁剪、变速、转场、混音，全程 ffmpeg 原生链路</li>
+        <li>动画 ↔ 实拍衔接：靠同一个形状 / 位置 / 边界 / 颜色做锚点</li>
+        <li>静态或缓慢平移镜头上叠 2D 图形、标注、数据动效</li>
+        <li>「定格 → 推近 → 长标注 → 恢复」，这类最稳，观感也最好</li>
+      </ul>
+    </div>
+    <div class="bcard mid">
+      <h4>能做但有条件<span class="tag">看镜头</span></h4>
+      <ul>
+        <li>手持晃动、快速运镜上贴图形：2D 跟踪会飘，会主动换成定格法</li>
+        <li>模板复刻：只拿得到成品视频，拿不到剪映工程，观感能贴近、做不到像素级</li>
+        <li>大段逐帧动画：渲染耗时与帧数成正比，1 分钟成片约 1800 帧</li>
+      </ul>
+    </div>
+    <div class="bcard no">
+      <h4>做不到<span class="tag">不接</span></h4>
+      <ul>
+        <li>解析剪映工程文件、在模板里「一键换素材」（剪映没有对外暴露槽位）</li>
+        <li>真正的三维贴合：图形贴在物体表面并跟着透视变形</li>
+        <li>正确的遮挡关系：图形该被前景挡住的部分自动遮挡</li>
+        <li>复刻剪映私有特效的确切质感（飞机贴纸、随机分屏等）</li>
+      </ul>
+    </div>
+    <div class="bcard mid">
+      <h4>一个需要你知道的代价<span class="tag">色彩</span></h4>
+      <ul>
+        <li>素材要重新编码（去水印、裁剪、缩放），编码本身会重写色彩标记</li>
+        <li>走 ffmpeg 原生链路时能保住原来的 tv / bt709 标记，观感不变</li>
+        <li>如果哪天发现颜色变了，一定是链路问题，不是我在调色——直接指出来</li>
+      </ul>
+    </div>
+  </div>`;
+}
+
+function render(){
+  let html = '';
+  SCHEMA.forEach((s,si)=>{
+    html += '<section data-sec="'+s.id+'">';
+    html += '<div class="shead" data-toggle="'+s.id+'">'
+          + '<span class="num">'+s.num+'</span><h2>'+esc(s.title)+'</h2>'
+          + '<span class="cnt" data-cnt="'+s.id+'"></span></div>';
+    html += '<div class="sbody">';
+    if(s.desc) html += '<p class="sdesc">'+esc(s.desc)+'</p>';
+    if(s.readonly){ html += boundsHTML(); }
+    else { s.fields.forEach(f=>{ html += renderField(f); }); }
+    html += '</div></section>';
+  });
+  app.innerHTML = html;
+
+  // list 表体
+  SCHEMA.forEach(s=>{
+    if(!s.fields) return;
+    s.fields.forEach(f=>{ if(f.t === 'list') renderListBody(f.k); });
+  });
+
+  bind();
+  updateProgress();
+}
+
+/* =========================================================
+   事件
+   ========================================================= */
+function bind(){
+  // 折叠
+  app.querySelectorAll('[data-toggle]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const sec = el.closest('section');
+      sec.classList.toggle('collapsed');
+    });
+  });
+
+  // 单选
+  app.querySelectorAll('.chip').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const k = el.dataset.k, v = el.dataset.v;
+      state[k] = (state[k] === v) ? '' : v;
+      el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+      if(state[k]) el.classList.add('on');
+      save(); updateProgress();
+    });
+  });
+
+  // 文本 / 多行
+  app.querySelectorAll('input[type=text][data-k], textarea[data-k]').forEach(el=>{
+    el.addEventListener('input', ()=>{
+      state[el.dataset.k] = el.value;
+      save(); updateProgress();
+    });
+  });
+
+  // 表格输入
+  app.querySelectorAll('input[data-lk]').forEach(el=>{
+    el.addEventListener('input', ()=>{
+      const k = el.dataset.lk, i = +el.dataset.li, c = el.dataset.lc;
+      if(!state[k]) state[k] = [];
+      if(!state[k][i]) state[k][i] = {};
+      state[k][i][c] = el.value;
+      save(); updateProgress();
+    });
+  });
+
+  // 加行
+  app.querySelectorAll('[data-add]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const k = el.dataset.add;
+      if(!state[k]) state[k] = [];
+      state[k].push({});
+      renderListBody(k); bind(); save(); updateProgress();
+    });
+  });
+
+  // 删行
+  app.querySelectorAll('[data-del]').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const k = el.dataset.del, i = +el.dataset.di;
+      if(state[k] && state[k].length > 1){
+        state[k].splice(i,1);
+        renderListBody(k); bind(); save(); updateProgress();
+      }
+    });
+  });
+
+  // 素材拖入
+  const dz = document.getElementById('dz');
+  const fp = document.getElementById('fpick');
+  if(dz && fp){
+    dz.addEventListener('click', ()=>fp.click());
+    dz.addEventListener('dragover', e=>{ e.preventDefault(); dz.classList.add('over'); });
+    dz.addEventListener('dragleave', ()=>dz.classList.remove('over'));
+    dz.addEventListener('drop', e=>{
+      e.preventDefault(); dz.classList.remove('over');
+      handleFiles(e.dataTransfer.files);
+    });
+    fp.addEventListener('change', ()=>{ handleFiles(fp.files); fp.value=''; });
+  }
+}
+
+function handleFiles(files){
+  const list = Array.from(files);
+  if(!list.length) return;
+  if(!state.mats) state.mats = [];
+  let pending = list.length;
+
+  list.forEach(f=>{
+    const base = f.name.replace(/\.[^.]+$/,'').slice(0,40);
+    const row = { file: f.name, what:'', why:'', best:'', issue:'' };
+    if(f.type.startsWith('video/')){
+      probeMedia(f).then(info=>{
+        if(info){
+          const parts = [];
+          if(info.dur) parts.push(formatT(info.dur));
+          if(info.h) parts.push(info.h+'p');
+          row.issue = parts.join(' · ');
+        }
+        finish();
+      });
+    } else {
+      finish();
+    }
+    function finish(){
+      state.mats.push(row);
+      pending--;
+      if(pending === 0){
+        renderListBody('mats'); bind(); save(); updateProgress();
+        toast('已登记 '+list.length+' 个素材');
+      }
+    }
+  });
+}
+
+function probeMedia(file){
+  return new Promise(res=>{
+    const url = URL.createObjectURL(file);
+    const v = document.createElement('video');
+    let done = false;
+    const finish = (val)=>{ if(done) return; done = true; URL.revokeObjectURL(url); res(val); };
+    v.preload = 'metadata';
+    v.onloadedmetadata = ()=>finish({ dur: v.duration||0, w: v.videoWidth||0, h: v.videoHeight||0 });
+    v.onerror = ()=>finish(null);
+    setTimeout(()=>finish(null), 3000);
+    v.src = url;
+  });
+}
+
+function formatT(s){
+  if(!s || !isFinite(s)) return '';
+  if(s < 60) return s.toFixed(1)+'s';
+  return Math.floor(s/60)+'m'+String(Math.round(s%60)).padStart(2,'0')+'s';
+}
+
+/* =========================================================
+   进度
+   ========================================================= */
+function isFilled(k, f){
+  const v = state[k];
+  if(f.t === 'list') return Array.isArray(v) && v.some(r=>Object.values(r).some(x=>x && String(x).trim()));
+  if(f.t === 'drop') return true; // 不计分
+  return !!(v && String(v).trim());
+}
+
+function updateProgress(){
+  let tot = 0, done = 0;
+  SCHEMA.forEach(s=>{
+    if(s.readonly || !s.fields) return;
+    let sd = 0, st = 0;
+    s.fields.forEach(f=>{
+      if(f.t === 'drop') return;
+      st++; tot++;
+      if(isFilled(f.k, f)){ sd++; done++; }
+    });
+    const el = document.querySelector('[data-cnt="'+s.id+'"]');
+    if(el){
+      el.textContent = sd + '/' + st;
+      el.className = 'cnt' + (sd === st ? ' done' : '');
+    }
+  });
+  document.getElementById('pnum').textContent = done;
+  document.getElementById('ptot').textContent = tot;
+  document.getElementById('pfill').style.width = (tot ? (done/tot*100) : 0) + '%';
+}
+
+/* =========================================================
+   导出
+   ========================================================= */
+function buildMarkdown(){
+  const now = new Date();
+  const stamp = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')
+              +' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  let md = '# 片子制作需求单\n\n> 提交时间：'+stamp+'\n\n';
+
+  SCHEMA.forEach(s=>{
+    if(s.readonly || !s.fields) return;
+    let has = false;
+    let body = '';
+    s.fields.forEach(f=>{
+      if(f.t === 'drop') return;
+      if(f.t === 'list'){
+        const rows = (state[f.k]||[]).filter(r=>Object.values(r).some(x=>x && String(x).trim()));
+        if(!rows.length) return;
+        has = true;
+        body += '\n**'+f.label+'**\n\n| # | ' + f.cols.map(c=>c.label).join(' | ') + ' |\n';
+        body += '|' + Array(f.cols.length+1).fill('---').join('|') + '|\n';
+        rows.forEach((r,i)=>{
+          body += '| '+(i+1)+' | ' + f.cols.map(c=>{
+            const v = (r[c.k]||'').replace(/\|/g,'/').replace(/\n/g,' ');
+            return v || '—';
+          }).join(' | ') + ' |\n';
+        });
+        return;
+      }
+      const v = (state[f.k]||'').trim();
+      if(v){
+        has = true;
+        const mark = (f.t === 'radio' && f.def && v === f.def) ? '（默认建议）' : '';
+        body += '\n**'+f.label+'**：'+v+mark+'\n';
+      }
+    });
+    if(has) md += '## '+s.num+'、'+s.title+'\n'+body+'\n';
+  });
+
+  // 未填项
+  const empty = [];
+  SCHEMA.forEach(s=>{
+    if(s.readonly || !s.fields) return;
+    s.fields.forEach(f=>{
+      if(f.t === 'drop') return;
+      if(!isFilled(f.k, f)) empty.push(s.title+' → '+f.label);
+    });
+  });
+  if(empty.length){
+    md += '---\n\n**以下项没填（可以按你的默认建议处理，或我到时候追问）**\n\n';
+    empty.forEach(e=>{ md += '- '+e+'\n'; });
+  }
+
+  return md;
+}
+
+function doExport(){
+  document.getElementById('out').value = buildMarkdown();
+  document.getElementById('mask').classList.add('on');
+}
+
+/* =========================================================
+   工具
+   ========================================================= */
+let toastTimer = null;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('on'), 1900);
+}
+
+/* =========================================================
+   启动
+   ========================================================= */
+load();
+initDefaults();   // 首次打开就把建议值落盘，之后只覆盖、不重置
+render();
+
+document.getElementById('btnExport').addEventListener('click', doExport);
+document.getElementById('mClose').addEventListener('click', ()=>{
+  document.getElementById('mask').classList.remove('on');
+});
+document.getElementById('mask').addEventListener('click', e=>{
+  if(e.target.id === 'mask') e.currentTarget.classList.remove('on');
+});
+document.getElementById('btnCopy').addEventListener('click', ()=>{
+  const ta = document.getElementById('out');
+  ta.select();
+  ta.setSelectionRange(0, 999999);
+  const done = ()=>toast('已复制，粘回对话即可');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(done).catch(()=>{ document.execCommand('copy'); done(); });
+  } else {
+    document.execCommand('copy'); done();
+  }
+});
+document.getElementById('btnDownload').addEventListener('click', ()=>{
+  const blob = new Blob([document.getElementById('out').value], {type:'text/markdown;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '片子需求单.md';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  toast('已下载');
+});
+const btnClear = document.getElementById('btnClear');
+let clearArmed = false, clearTimer = null;
+function disarmClear(){
+  clearArmed = false;
+  btnClear.textContent = '清空';
+  btnClear.classList.remove('danger');
+  clearTimeout(clearTimer);
+}
+btnClear.addEventListener('click', ()=>{
+  if(!clearArmed){
+    clearArmed = true;
+    btnClear.textContent = '确认清空';
+    btnClear.classList.add('danger');
+    clearTimer = setTimeout(disarmClear, 4000);
+    return;
+  }
+  disarmClear();
+  state = {};
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  initDefaults();
+  render();
+  toast('已清空，可重新填写');
+});
+
+// 默认展开前三个，其余折叠
+document.querySelectorAll('section').forEach((s,i)=>{
+  if(i >= 3) s.classList.add('collapsed');
+});
+</script>
+</body>
+</html>
